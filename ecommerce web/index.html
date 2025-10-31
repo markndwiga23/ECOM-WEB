@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomExpress | Home</title>
+
+  <!-- Link the external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==========================
+       HEADER SECTION
+  =========================== -->
+  <header>
+    <h1>🌸 BloomExpress</h1>
+    <nav>
+      <!-- Navigation Menu Links -->
+      <a href="index.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+    </nav>
+  </header>
+
+  <!-- ==========================
+       MAIN CONTENT SECTION
+  =========================== -->
+  <section class="container">
+    <h2>Fresh Flowers & Gift Delivery</h2>
+    <p>Delivering love and smiles across your city! Choose from our wide range of bouquets, gifts, and hampers.</p>
+    <br>
+
+    <!-- Hero Image (LOCAL IMAGE FILE) -->
+    <img src="flowers.jpg" alt="Flowers Banner" width="100%" height="100%">
+
+    <br><br>
+  </section>
+
+  <!-- ==========================
+       FEATURED PRODUCTS SECTION
+  =========================== -->
+  <section class="container">
+    <h2>Our Top Picks</h2>
+    <p>Discover our most loved bouquets and gifts.</p>
+    <br>
+
+    <!-- Product Grid -->
+    <div class="grid">
+      <!-- Product 1 -->
+      <div class="product">
+        <img src="imagesbanner.jpg.jpg" alt="Blue Rose Bouquet">
+        <h3>Blue Rose Bouquet</h3>
+        <p>$29.99</p>
+        <a><button class="btn">Add to Cart</button></a>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product">
+        <img src="sunflower.jpg" alt=" Sunflowers bouquets">
+        <h3>Sunshine Sunflowers</h3>
+        <p>$24.99</p>
+        <a ><button class="btn">Add to Cart</button></a>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product">
+        <img src="tulip.jpg" alt="Tulip Bouquet">
+        <h3>Delicate Tulips</h3>
+        <p>$27.99</p>
+        <a ><button class="btn">Add to Cart</button></a>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product">
+        <img src="giftbox.jpg" alt="Gift Box Combo">
+        <h3>Gift Box Combo</h3>
+        <p>$39.99</p>
+        <a ><button class="btn">Add to Cart</button></a>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product">
+        <img src="chocolate and flower.jpg" alt="Chocolate & Flowers Set">
+        <h3>Chocolate & Flowers Set</h3>
+        <p>$49.99</p>
+        <a ><button class="btn">Add to Cart</button></a>
+      </div>
+      <a href="cart.html"><button class="btn">View Cart</button></a>
+    </div>
+  </section>
+
+  <!-- ==========================
+       FOOTER SECTION
+  =========================== -->
+  <footer>
+    <p>&copy; 2025 BloomExpress. All Rights Reserved.</p>
+  </footer>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Find all buttons inside .product elements that look like "Add to Cart"
+  const productButtons = Array.from(document.querySelectorAll('.product .btn'))
+    .filter(btn => btn.textContent.trim().toLowerCase().includes('add to cart'));
+
+  if (productButtons.length === 0) {
+    console.warn('No "Add to Cart" buttons found using selector .product .btn — check markup.');
+  }
+
+  productButtons.forEach(button => {
+    button.addEventListener('click', function (e) {
+      // If button is inside an <a>, prevent navigation
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+
+      try {
+        const productEl = this.closest('.product');
+        if (!productEl) {
+          console.error('Could not find .product parent element for button', this);
+          alert('Unable to add item to cart (markup issue). See console for details.');
+          return;
+        }
+
+        // Try to extract name, price and image safely
+        const nameEl = productEl.querySelector('h3');
+        const priceEl = productEl.querySelector('p');
+        const imgEl = productEl.querySelector('img');
+
+        const name = nameEl ? nameEl.textContent.trim() : (productEl.dataset.name || 'Unnamed product');
+        // Extract only the first number-like value from the price text
+        let priceText = priceEl ? priceEl.textContent.trim() : productEl.dataset.price || '';
+        let match = priceText.match(/[\d,.]+/);
+        const price = match ? match[0].replace(/,/g, '') : (productEl.dataset.price || '0');
+
+        // image fallback if missing
+        const image = imgEl ? imgEl.src : (productEl.dataset.image || 'placeholder.png');
+
+        // Load existing cart or initialize
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        // Optional: prevent duplicate entries by product name (comment out if you want duplicates)
+        // if (cart.some(item => item.name === name)) {
+        //   alert(name + ' is already in your cart.');
+        //   return;
+        // }
+
+        cart.push({ name, price, image });
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        // For debugging: log the new cart and show a friendly message
+        console.log('Added to cart:', { name, price, image });
+        console.log('Cart now:', cart);
+        alert('${name} added to your cart! 🛍');
+      } catch (err) {
+        console.error('Error adding to cart:', err);
+        alert('An error occurred while adding the item to cart. Open console for details.');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
